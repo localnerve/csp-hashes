@@ -25,7 +25,10 @@
   },
   "overrides": {
     "minimatch": "^11.0.13",
-    "css-what": "^8.1.0"
+    "css-what": "^8.1.0",
+    "cheerio": {
+      "encoding-sniffer": "^1.0.2"
+    }
   },
   "repository": {
     "type": "git",
