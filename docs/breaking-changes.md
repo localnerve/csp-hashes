@@ -2,6 +2,10 @@
 
 Version history of breaking changes for `@localnerve/csp-hashes`. Check here before upgrading.
 
+## Version 9+
+
+- HTML parsing now uses [node-html-parser](https://github.com/taoqf/node-html-parser) instead of [cheerio](https://github.com/cheeriojs/cheerio). The public API is unchanged and generated hashes are byte-identical (verified against the previous implementation on all fixtures plus serialization edge cases: entities, `<`/`>` in inline scripts, comments/CDATA, uppercase tags, malformed markup). No action needed unless you depended on cheerio being present transitively.
+
 ## Version 8+
 
 - No API breaking changes in the 8.x line. The package continues to require Node >= 22.16 (see version 7 below).
