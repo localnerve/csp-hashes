@@ -1,7 +1,7 @@
 name: Deploy
 on:
   push:
-    branches: [ main ]
+    branches: [ main, rc-stage ]
 
 jobs:
   deploy:
@@ -21,4 +21,9 @@ jobs:
       - name: Verify
         run: npm run lint && npm test
       - name: Publish
-        run: npm publish --access public
+        run: |
+          if [ "$GITHUB_REF_NAME" = "rc-stage" ]; then
+            npm publish --access public --tag rc
+          else
+            npm publish --access public
+          fi
