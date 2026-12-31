@@ -37,7 +37,7 @@ npm test
 | Path | Purpose |
 |---|---|
 | `index.js` | Public entry point; re-exports from `lib/index.js`. Keep the public surface stable. |
-| `lib/index.js` | Core: `hashstream`, `cspHashes`, `createCspHash`, cheerio-based hash collection. |
+| `lib/index.js` | Core: `hashstream`, `cspHashes`, `createCspHash`, node-html-parser-based hash collection. |
 | `lib/removeCspMeta.js` | `removeCspMeta` stream helper. |
 | `test/` | Node test runner tests + HTML fixtures (`test/fixtures/*.html` with expected `.sha256/.sha384/.sha512` outputs). |
 | `docs/` | Markdown documentation (ships in the npm package; see below). |

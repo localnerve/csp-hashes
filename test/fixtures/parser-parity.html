@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head>
+<SCRIPT>if (a < b && c > d) { x("</p>"); }</SCRIPT>
+<style media="screen">body { color: red; }</style>
+</head>
+<body>
+  <script>var s = "a &amp; b"; /* <!-- hidden --> */</script>
+  <style>@media (min-width: 100px) { a { content: "&amp;" } }</style>
+  <div style="position:relative;"></div>
+  <p onclick="track('a &amp; b')" data-href="javascript:alert(1)" disabled></p>
+  <script src="external.js"></script>
+</body>
+</html>

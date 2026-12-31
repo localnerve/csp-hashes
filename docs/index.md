@@ -18,7 +18,7 @@ These documents are written for both humans and AI agents. They ship inside the 
 
 - **Entry point:** [`index.js`](../index.js) re-exports everything from [`lib/index.js`](../lib/index.js).
 - **Package type:** ESM only (`"type": "module"`), Node >= 22.16.
-- **Runtime dependency:** [cheerio](https://github.com/cheeriojs/cheerio) for HTML parsing; hashing uses `node:crypto`.
+- **Runtime dependency:** [node-html-parser](https://github.com/taoqf/node-html-parser) for HTML parsing; hashing uses `node:crypto`.
 - **Stream contract:** streams operate in object mode on Vinyl objects or plain file-like objects with `path` and `contents` properties.
 
 ## For agents developing this library

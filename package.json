@@ -1,6 +1,6 @@
 {
   "name": "@localnerve/csp-hashes",
-  "version": "8.0.11",
+  "version": "9.0.0",
   "description": "Flexible library to generate CSP hashes",
   "main": "index.js",
   "type": "module",
@@ -25,18 +25,11 @@
     "@eslint/js": "^10.0.1",
     "eslint": "^10.17.0",
     "eslint-plugin-n": "^18.6.0",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "vinyl": "^3.0.1"
   },
   "dependencies": {
-    "cheerio": "^1.2.0"
-  },
-  "overrides": {
-    "minimatch": "^11.0.18",
-    "css-what": "^8.1.0",
-    "cheerio": {
-      "encoding-sniffer": "^1.0.2"
-    }
+    "node-html-parser": "^9.1.0"
   },
   "repository": {
     "type": "git",
