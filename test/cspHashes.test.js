@@ -8,7 +8,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert';
 import path from 'node:path';
 import fs from 'node:fs';
-import { cspHashes } from '../lib/index.js';
+import { createCspHash, cspHashes } from '../lib/index.js';
 
 function fixtures (glob) {
   return path.join(import.meta.dirname, 'fixtures', glob);
@@ -152,6 +152,53 @@ describe('cspHashes should preserve parser parity edge cases', () => {
   it('#sha256', () => run(name, 'sha256', { hashFixtureScript, hashFixtureStyle }));
   it('#sha384', () => run(name, 'sha384', { hashFixtureScript, hashFixtureStyle }));
   it('#sha512', () => run(name, 'sha512', { hashFixtureScript, hashFixtureStyle }));
+});
+
+describe('cspHashes should match what browsers hash', () => {
+  const hash = input => createCspHash(input);
+
+  it('should find elements and attributes inside pre', () => {
+    const hashes = cspHashes(
+      '<pre style="a:b"><code><span style="color:red" onclick="x()">y</span></code><script>s()</script><style>p{}</style></pre>'
+    );
+    assert.deepStrictEqual(hashes.script.elements, [hash('s()')]);
+    assert.deepStrictEqual(hashes.script.attributes, [hash('x()')]);
+    assert.deepStrictEqual(hashes.style.elements, [hash('p{}')]);
+    assert.deepStrictEqual(hashes.style.attributes, [hash('a:b'), hash('color:red')]);
+  });
+
+  it('should not find elements inside raw text elements', () => {
+    ['textarea', 'title', 'iframe', 'xmp', 'noscript', 'noembed', 'noframes'].forEach(tag => {
+      const hashes = cspHashes(`<${tag}><script>a()</script><p style="b:c" onclick="d()"></p></${tag}>`);
+      assert.deepStrictEqual(hashes.script.all, [], tag);
+      assert.deepStrictEqual(hashes.style.all, [], tag);
+    });
+  });
+
+  ['\r\n', '\r'].forEach(newline => {
+    it(`should normalize ${JSON.stringify(newline)} newlines before hashing`, () => {
+      const lf = '<script>\na();\nb();\n</script><style>\np{}\n</style><p style="a:b;\nc:d" onclick="e();\nf()"></p>';
+      const html = lf.replace(/\n/g, newline);
+      const expected = cspHashes(lf);
+      assert.strictEqual(expected.script.elements[0], hash('\na();\nb();\n'));
+      [html, Buffer.from(html)].forEach(content => {
+        const hashes = cspHashes(content);
+        assert.deepStrictEqual(hashes.script.all, expected.script.all);
+        assert.deepStrictEqual(hashes.style.all, expected.style.all);
+      });
+    });
+  });
+
+  it('should keep elements with omitted end tags', () => {
+    const hashes = cspHashes('<html><body onload="a()"><p style="q:r">x<p onclick="b()">y');
+    assert.deepStrictEqual(hashes.script.attributes, [hash('a()'), hash('b()')]);
+    assert.deepStrictEqual(hashes.style.attributes, [hash('q:r')]);
+  });
+
+  it('should keep unclosed elements inside closed parents', () => {
+    const hashes = cspHashes('<html><body><div><span onclick="a()">x</div></body></html>');
+    assert.deepStrictEqual(hashes.script.attributes, [hash('a()')]);
+  });
 });
 
 describe('cspHashes should work with string content', () => {
