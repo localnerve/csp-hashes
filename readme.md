@@ -12,7 +12,7 @@
 
 This Node.js library generates script and style inline element and attribute hashes. It is for use in the generation of HTTP content security policy (CSP) headers or to replace/update Meta tags as a website build step. Works with [Gulp](https://github.com/gulpjs/gulp) via Vinyl objects, or directly with native Node.js streams using plain file-like objects.
 
-ES Module only, Node >= 22.16. Single runtime dependency: [cheerio](https://github.com/cheeriojs/cheerio).
+ES Module only, Node >= 22.16. Single runtime dependency: [node-html-parser](https://github.com/taoqf/node-html-parser).
 
 ## Quick start
 

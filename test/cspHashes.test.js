@@ -145,6 +145,15 @@ describe('cspHashes should hash multiple scripts and styles, elements and attrib
   it('#sha512', () => run(name, 'sha512', { hashFixtureScript, hashFixtureStyle }));
 });
 
+describe('cspHashes should preserve parser parity edge cases', () => {
+  const name = 'parser-parity';
+  const hashFixtureScript = `${name}-script`;
+  const hashFixtureStyle = `${name}-style`;
+  it('#sha256', () => run(name, 'sha256', { hashFixtureScript, hashFixtureStyle }));
+  it('#sha384', () => run(name, 'sha384', { hashFixtureScript, hashFixtureStyle }));
+  it('#sha512', () => run(name, 'sha512', { hashFixtureScript, hashFixtureStyle }));
+});
+
 describe('cspHashes should work with string content', () => {
   it('should accept a string instead of Buffer', () => {
     const html = '<script>alert(\'world\')</script>';
